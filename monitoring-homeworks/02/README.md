@@ -80,7 +80,7 @@ Pull-модель:
 
 ![image](images/task-2-1-2.png)
 
-Код скрипта - [main.tf](monitor.py)
+Код скрипта - [monitor.py](monitor.py)
 
 Конфигурация crontab
 
