@@ -1,0 +1,38 @@
+{
+    "title": "API Gateway Monitoring",
+    "uid": "api-monitoring",
+    "schemaVersion": 39,
+    "panels": [
+        {
+            "title": "Requests per second",
+            "type": "timeseries",
+            "datasource": {
+                "type": "prometheus",
+                "uid": "Prometheus"
+            },
+            "targets": [
+                {
+                    "expr": "sum by(job) (rate(http_request_total[5m]))",
+                    "legendFormat": "{{job}}",
+                    "refId": "A"
+                },
+                {
+                    "expr": "sum by(job) (rate(minio_s3_requests_total[5m]))",
+                    "legendFormat": "{{job}}",
+                    "refId": "B"
+                },
+                {
+                    "expr": "sum by(job) (rate(http_requests_total[4m]))",
+                    "legendFormat": "{{job}}",
+                    "refId": "C"
+                }
+            ],
+            "gridPos": {
+                "h": 12,
+                "w": 24,
+                "x": 0,
+                "y": 0
+            }
+        }
+    ]
+}

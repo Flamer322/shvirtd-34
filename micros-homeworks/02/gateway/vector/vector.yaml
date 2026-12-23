@@ -1,0 +1,13 @@
+sources:
+  docker_logs:
+    type: docker_logs
+
+sinks:
+  elasticsearch:
+    type: elasticsearch
+    inputs: [docker_logs]
+    endpoints: ["http://elasticsearch:9200"]
+    auth:
+      strategy: basic
+      user: admin
+      password: qwerty123456
